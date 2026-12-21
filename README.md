@@ -1,9 +1,9 @@
-# AV Schematic
+# AV Schematic in Svelte
 
-AV Schematic is a VisuallyJS starter app for designing audiovisual wiring diagrams. Drag devices from the library onto the canvas, connect compatible ports with cables, and select a device or cable to edit its properties. Use **Export DXF** to download the schematic as a CAD drawing.
+Connect devices through signal ports and edit cable and device properties.
 
-https://visuallyjs.com/demonstrations/av-schematic
+Run `npm install` and `npm run dev` in this directory. Open the address printed by Vite. Run `npm run build` for a production build and `npm run preview` to serve it locally.
 
-## Screenshot
+Connect device ports and open Properties to edit the selected device or cable.
 
-![Screenshot](https://static.visuallyjs.com/img/app-card/av-schematic-2400.png)
+See the [implementation guide](ABOUT.md) for the data model, source files and extension points.

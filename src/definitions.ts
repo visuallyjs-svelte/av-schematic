@@ -20,6 +20,23 @@ export const SIGNAL_TYPES: readonly string[] = [
 
 export const CONNECTOR_TYPES: readonly string[] = [ '3.5mm', 'BNC', 'DisplayPort', 'HDMI', 'Optical', 'Phoenix', 'RCA', 'RJ45', 'Speakon', 'TRS', 'USB', 'USB-C', 'VGA', 'XLR' ];
 
+export const CONNECTOR_TO_SIGNAL: Readonly<Record<string, string>> = {
+    '3.5mm': 'audio',
+    'RCA': 'audio',
+    'TRS': 'audio',
+    'XLR': 'audio',
+    'BNC': 'video',
+    'DisplayPort': 'video',
+    'HDMI': 'video',
+    'VGA': 'video',
+    'Speakon': 'speaker',
+    'RJ45': 'ethernet',
+    'USB': 'usb',
+    'USB-C': 'usb',
+    'Optical': 'fiber',
+    'Phoenix': 'control',
+};
+
 export type PortDirection = 'input' | 'output';
 
 export interface DevicePort {
@@ -58,11 +75,26 @@ export const generateDeviceId = (
     const existingNodes = model.getNodes() as unknown as Array<DeviceNode>
 
     for (const node of existingNodes) {
-        const match = node.data.deviceId.match(pattern);
+        const match = node.data?.deviceId?.match(pattern);
         if (match) used.add(Number.parseInt(match[1], 10));
     }
 
     let n = 1;
     while (used.has(n)) n++;
     return `${prefix}-${n}`;
+};
+
+export const generateCableId = (model: VisuallyJsModel): string => {
+    const pattern = /^C-(\d+)$/;
+    const used = new Set<number>();
+
+    for (const edge of model.getEdges()) {
+        const cableId = (edge.data as Partial<CableEdgeData> | undefined)?.cableId;
+        const match = cableId?.match(pattern);
+        if (match) used.add(Number.parseInt(match[1], 10));
+    }
+
+    let n = 1;
+    while (used.has(n)) n++;
+    return `C-${n}`;
 };
