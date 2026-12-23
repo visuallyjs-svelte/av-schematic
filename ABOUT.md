@@ -8,6 +8,8 @@ ready: true
 
 Build audiovisual wiring diagrams with a searchable library of devices, custom device templates, connector compatibility validation, automatic cable styling by signal type, editable orthogonal cable routing and DXF export for CAD applications.
 
+> **For coding agents.** This guide explains how the starter works and where to make changes. If you already have it running, jump to [Architecture](#architecture).
+
 ## Architecture
 
 `Workspace` brings the device library, surface and property panes together. `useEditor` coordinates selection and keeps reusable library templates separate from device instances on the drawing.
